@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOBIX — موبيكس | نعرف قبل ما تشتري</title>
-<meta name="description" content="MOBIX — موبيكس. تلات منتجات اختاريناهم وشرحنا ليه يستاهلوا فلوسك. من غير أسعار، والسعر النهائي على أمازون.">
+<meta name="description" content="MOBIX — موبيكس. تلات منتجات اختاريناهم وشرحنا ليه يستاهلوا فلوسك. من غير أسعار.">
 <style>
 @font-face{font-family:'Kufi';src:url('mobix-kufi-bold.ttf') format('truetype');font-weight:700;font-display:swap}
 @font-face{font-family:'Sans';src:url('mobix-sans-regular.ttf') format('truetype');font-weight:400;font-display:swap}
@@ -93,24 +93,38 @@ h1 .b{color:var(--bronze);display:block}
   color:#F0B36C;font-size:var(--t-body);font-weight:600;
   transition:background .18s,color .18s,border-color .18s}
 .go .garr{font-size:.95em;opacity:.9;transform:translateY(-1px)}
+.go .glbl{font-family:'Sans';letter-spacing:0;direction:ltr;unicode-bidi:isolate}
 .go:hover,.go:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#100B07}
 .go:hover .garr{opacity:1}
 
 .fine{margin-top:clamp(22px,3vw,34px);font-size:var(--t-mono);letter-spacing:.02em;color:rgba(242,239,232,.42)}
 
-/* before you buy */
-.before .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px)}
-.before h2{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.5}
-.before ul{list-style:none;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)}
-.before li{font-size:var(--t-body);color:var(--dim);line-height:1.8;display:flex;gap:14px}
-.before li b{font-family:'Mono';font-size:var(--t-mono);letter-spacing:.14em;color:var(--ink);
-  font-weight:400;flex:0 0 auto;padding-top:.35em}
-
+/* what they say */
+.says-lede{font-size:var(--t-body);color:var(--dim);max-width:62ch;margin-bottom:clamp(22px,3vw,36px);line-height:1.8}
+.says-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.say{padding:0 clamp(16px,2.4vw,34px);border-left:1px solid var(--hair)}
+.say:first-child{border-left:0;padding-right:0}
+.say:last-child{padding-left:0}
+.say h3{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.4;margin-bottom:clamp(14px,1.8vw,20px)}
+.say dl{display:flex;flex-direction:column;gap:clamp(12px,1.5vw,18px)}
+.say dt{font-family:'Mono';font-size:var(--t-mono);letter-spacing:.14em;color:var(--bronze);margin-bottom:5px}
+.say dd{font-size:var(--t-body);color:var(--dim);line-height:1.8}
+.say .who{color:var(--ink)}
+.sources{margin-top:clamp(26px,3.4vw,40px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--hair);
+  font-size:var(--t-mono);letter-spacing:.02em;color:rgba(247,242,233,.55);line-height:2}
+.sources a{border-bottom:1px solid rgba(247,242,233,.25);padding-bottom:1px}
+.sources a:hover{color:#F0B36C;border-color:#F0B36C}
+@media (max-width:860px){
+  .says-grid{grid-template-columns:1fr}
+  .say{border-left:0;border-top:1px solid var(--hair);padding:clamp(22px,5vw,30px) 0}
+  .say:first-child{border-top:0;padding-top:0}
+}
 /* footer */
 footer{border-top:1px solid var(--hair);padding:clamp(34px,4vw,56px) 0 clamp(40px,5vw,64px)}
 footer .in{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,3vw,48px);align-items:end}
 footer .txt{font-size:var(--t-body);color:var(--dim);max-width:60ch;line-height:1.8}
 footer .txt .brand{margin-bottom:14px;color:var(--ink)}
+footer .disc{margin-top:14px;font-size:var(--t-mono);letter-spacing:.01em;color:rgba(247,242,233,.42);line-height:1.7}
 
 @media (max-width:860px){
   nav{gap:14px;font-size:13px}
@@ -174,7 +188,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
     <a class="brand" href="#top"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></a>
     <nav>
       <a href="#products">المنتجات</a>
-      <a href="#before">قبل ما تشتري</a>
+      <a href="#before">اللي بيقولوه</a>
       <a href="#foot">عن الصفحة</a>
     </nav>
   </div>
@@ -186,8 +200,8 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
       <div>
         <div class="kick"><span class="krule"></span>تلاتة اختاريناهم الشهر ده</div>
         <h1>التلاتة دول<span class="b">يستاهلوا فلوسك</span></h1>
-        <p class="lede">قارنّا التلاتة دول وارتاحنا لهم، وكل واحد ليه سبب واضح نقدر نقوله. مفيش أسعار مكتوبة هنا لأنها بتتغير على أمازون.</p>
-        <p class="proof">اخترناهم بعد ما قارنّا المواصفات والمراجعات على أمازون، وكل سبب مكتوب قدام المنتج.</p>
+        <p class="lede">قارنّا التلاتة دول وارتاحنا لهم، وكل واحد ليه سبب واضح نقدر نقوله. مفيش أسعار مكتوبة هنا لأنها بتتغير كل يوم.</p>
+        <p class="proof">اخترناهم بعد ما قارنّا المواصفات والمراجعات، وكل سبب مكتوب قدام المنتج.</p>
         <a class="cta" href="#products">شوف المنتجات</a>
       </div>
       <div class="cluster">
@@ -208,7 +222,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
           alt="Xiaomi Smart Band 10"></div>
         <h3 class="name">Xiaomi Smart Band 10</h3>
         <p class="verdict">بطارية تقعد لحد 21 يوم وشاشة AMOLED وسطوع عالي، وتقيس النوم والنبض وأكسجين الدم.</p>
-        <a class="go" href="https://www.amazon.eg/dp/B0DYF82545?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+        <a class="go" href="https://www.amazon.eg/dp/B0DYF82545?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
       </article>
       <article class="card">
         <div class="crow"><span class="num mono">02</span><span class="pick">الأفضل للصوت</span></div>
@@ -216,7 +230,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
           alt="soundcore R60i NC"></div>
         <h3 class="name">soundcore R60i NC</h3>
         <p class="verdict">عزل ضوضاء لحد 52 ديسيبل و6 ميكروفونات للمكالمات، و50 ساعة مع العلبة، وضمان 18 شهر.</p>
-        <a class="go" href="https://www.amazon.eg/dp/B0G4S52T6X?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+        <a class="go" href="https://www.amazon.eg/dp/B0G4S52T6X?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
       </article>
       <article class="card">
         <div class="crow"><span class="num mono">03</span><span class="pick">الأفضل للمذاكرة</span></div>
@@ -224,22 +238,46 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
           alt="Samsung Galaxy Tab A9"></div>
         <h3 class="name">Samsung Galaxy Tab A9</h3>
         <p class="verdict">شاشة 8.7 بوصة وسبليت سكرين للمذاكرة والأفلام، والتخزين بيوصل 1 تيرا. مش للألعاب التقيلة.</p>
-        <a class="go" href="https://www.amazon.eg/dp/B0CK81W7GZ?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+        <a class="go" href="https://www.amazon.eg/dp/B0CK81W7GZ?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
       </article>
       </div>
-      <p class="fine">روابط أمازون تابعة لبرنامج أمازون للتسويق بالعمولة — السعر النهائي والتوفر على أمازون.</p>
     </div>
   </section>
 
-  <section class="sec before" id="before">
-    <div class="wrap in">
-      <div><div class="lbl"><span class="rule"></span><span class="mono">قبل ما تشتري</span></div>
-        <h2>بنقول رأينا صريح، وبنقول كمان امتى المنتج مش مناسب.</h2></div>
-      <ul>
-        <li><b>01</b><span>كل منتج هنا اختاريناه لسبب مكتوب: البطارية، عزل الصوت، الشاشة. ولو فيه عيب بندكره.</span></li>
-        <li><b>02</b><span>مفيش أسعار على الصفحة. السعر والتوفر بيتغيروا على أمازون، والسعر النهائي هو اللي هناك.</span></li>
-        <li><b>03</b><span>روابط الشراء تابعة لبرنامج أمازون للتسويق بالعمولة، وممكن نكسب من الشراء من غير ما يتغير سعرك.</span></li>
-      </ul>
+  <section class="sec says" id="before">
+    <div class="wrap">
+      <div class="lbl"><span class="rule"></span><span class="mono">اللي بيقولوه</span></div>
+      <p class="says-lede">جمعنا اللي بيتقال فعلاً عن التلاتة من مراجعات مستقلة وناس اشترتهم واستخدموهم: اللي بيمدحوه، واللي بيشتكوا منه، والحاجة اللي تستاهل تعرفها قبل ما تدفع.</p>
+      <div class="says-grid">
+        <article class="say">
+          <h3>Xiaomi Smart Band 10</h3>
+          <dl>
+            <div><dt>بيمدحوه</dt><dd>شاشة أموليد أكبر وأسطع، وأكتر من ١٥٠ وضع رياضي، وتطبيق بيحوّل الأرقام لحاجة مفهومة، ومريح على اليد طول اليوم.</dd></div>
+            <div><dt>بيشتكوا من</dt><dd>السوار بيرخم وبيفك لوحده، وفي تجربة سقط من اليد أثناء التمرين. والبطارية مش بتوصل ٢١ يوم في الاستخدام التقيل، والفرق عن الجيل اللي قبله مش كبير.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>اشترى سوار بديل من أول يوم، وجرّبه أسبوع في تمرينك المعتاد قبل ما تعتمد عليه في قياس النوم.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">عايز تراكِر خفيف ورخيص للتمرين والنوم، ومش مستعد تدفع في ساعة رياضية غالية.</dd></div>
+          </dl>
+        </article>
+        <article class="say">
+          <h3>soundcore R60i NC</h3>
+          <dl>
+            <div><dt>بيمدحوه</dt><dd>عزل ضوضاء قوي في السعر ده، وصوت حيوي، و٨ لـ١٠ ساعات في الشحنة و٥٠ مع العلبة، وLDAC ومولتي بوينت، وتطبيق فيه ترجمة فورية وأصوات للاسترخاء.</dd></div>
+            <div><dt>بيشتكوا من</dt><dd>صوتك في المكالمات بيوطى لما يكون فيه دوشة أو ريح، والعلبة بقت كبيرة شوية وبتتخربش، ومفيش شحن لاسلكي، وفي فيديوهات أندرويد الصوت أحياناً بيسبق الصورة.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>جرّب الأطر الأربعة اللي في العلبة ولفّ السماعة كويس، لأن العزل بيقل لو مش متظبطة على ودنه.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">بتقفل دوشة المواصلات والشغل بأقل سعر، وبتتكلم في مكان مش مليان ريح.</dd></div>
+          </dl>
+        </article>
+        <article class="say">
+          <h3>Samsung Galaxy Tab A9</h3>
+          <dl>
+            <div><dt>بيمدحوه</dt><dd>صغير وخفيف وسهل تشيله، شاشته ساطعة، أداؤه كويس بالنسبة لسعره، وفيه LTE وGPS، ونظامه بيتحدث ٤ سنين.</dd></div>
+            <div><dt>بيشتكوا من</dt><dd>الشحن بطيء، والكاميرا وحشة، والسكرول على الشاشة مش ناعم، والأداء ضعيف في الألعاب التقيلة.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>خد نسخة ٦٤ جيجا وحط كارت ميموري، وجهّز شاحن معاك لأن الشحن بطيء.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">مذاكرة وقراءة وأفلام وسكشن سايد باي سايد، مش ألعاب.</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="sources">المصادر: <a href="https://www.techradar.com/health-fitness/fitness-trackers/xiaomi-smart-band-10-review" target="_blank" rel="noopener noreferrer">TechRadar</a> · <a href="https://www.tomsguide.com/wellness/fitness-trackers/xiaomi-smart-band-10-review" target="_blank" rel="noopener noreferrer">Tom&#39;s Guide</a> · <a href="https://www.scarbir.com/tws/soundcore-p31i-review" target="_blank" rel="noopener noreferrer">Scarbir</a> · <a href="https://www.techadvisor.com/article/2167900/samsung-galaxy-tab-a9-review.html" target="_blank" rel="noopener noreferrer">Tech Advisor</a> · <a href="https://www.notebookcheck.net/Samsung-Galaxy-Tab-A9-review-Wieldy-entry-level-tablet-with-GPS-LTE-and-4-years-of-update.802163.0.html" target="_blank" rel="noopener noreferrer">Notebookcheck</a></p>
     </div>
   </section>
 </main>
@@ -248,7 +286,9 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
   <div class="wrap in">
     <div class="txt">
       <div class="brand"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></div>
-      روابط الشراء تابعة لبرنامج أمازون للتسويق بالعمولة، والسعر النهائي على أمازون.<br>المنتجات والصور من صفحات أمازون نفسها. اتأكدنا ديسمبر 2026.
+      بنختار المنتجات بنفسنا ونكتب رأينا فيها، وبنرجع للمراجعات وتجارب اللي اشتروا قبل أي اختيار.<br>
+      الصور والمواصفات من صفحات المنتجات الرسمية. اتأكدنا ديسمبر 2026.
+      <p class="disc" dir="ltr">Some links are affiliate links. They support MOBIX at no extra cost to you.</p>
     </div>
     <div class="mono">MOBIXEGYP · 2026</div>
   </div>
