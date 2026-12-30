@@ -5,11 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MOBIX — موبيكس | نعرف قبل ما تشتري</title>
 <meta name="description" content="MOBIX — موبيكس. تلات منتجات اختاريناهم وشرحنا ليه يستاهلوا فلوسك. من غير أسعار.">
+<link rel="canonical" href="https://mobixegyp.github.io/">
+<meta name="theme-color" content="#100B07">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOBIX">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="MOBIX — موبيكس | نعرف قبل ما تشتري">
+<meta property="og:description" content="تلات منتجات اختاريناهم، واللي بيقوله الناس اللي اشتروها فعلاً. من غير أسعار.">
+<meta property="og:url" content="https://mobixegyp.github.io/">
+<meta property="og:image" content="https://mobixegyp.github.io/mobix-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MOBIX — موبيكس | نعرف قبل ما تشتري">
+<meta name="twitter:description" content="تلات منتجات اختاريناهم، واللي بيقوله الناس اللي اشتروها فعلاً. من غير أسعار.">
+<meta name="twitter:image" content="https://mobixegyp.github.io/mobix-og.png">
+<link rel="icon" href="mobix-icon.svg" type="image/svg+xml">
+<link rel="icon" href="mobix-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="mobix-icon-180.png">
+<link rel="preload" href="mobix-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="mobix-kufi-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Kufi';src:url('mobix-kufi-bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Sans';src:url('mobix-sans-regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Sans';src:url('mobix-sans-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Mono';src:url('mobix-mono.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Kufi';src:url('mobix-kufi-bold.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:'Sans';src:url('mobix-sans-regular.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:'Sans';src:url('mobix-sans-semibold.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:'Latin';src:url('mobix-latin-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Latin';src:url('mobix-latin-semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Latin';src:url('mobix-latin-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Mono';src:url('mobix-mono.woff2') format('woff2');font-weight:400;font-display:swap}
 
 :root{
   --bg:#0D0D0B; --ink:#F2EFE8; --dim:rgba(242,239,232,.58);
@@ -23,14 +46,16 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Sans','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+body{background:var(--bg);color:var(--ink);font-family:'Sans','Latin','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;line-height:1.78}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(80% 42% at 50% -6%, rgba(196,131,74,.20) 0%, rgba(196,131,74,0) 70%)}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,.go:focus-visible,.cta:focus-visible{outline:2px solid #F0B36C;outline-offset:3px;border-radius:2px}
+.sources a:focus-visible{outline:2px solid #F0B36C;outline-offset:3px}
 img{display:block;max-width:100%}
 .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
-.mono{font-family:'Mono',monospace;font-size:var(--t-mono);letter-spacing:.18em;
+.mono{font-family:'Mono','Latin',monospace;font-size:var(--t-mono);letter-spacing:.18em;
   text-transform:uppercase;direction:ltr;unicode-bidi:isolate;color:var(--dim)}
 .mk{font-family:'Sans';letter-spacing:0;text-transform:none;direction:rtl;unicode-bidi:isolate}
 
@@ -38,10 +63,11 @@ img{display:block;max-width:100%}
 .hdr{position:sticky;top:0;z-index:20;background:rgba(13,13,11,.86);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
 .hdr .in{display:flex;align-items:center;justify-content:space-between;height:clamp(58px,7vw,76px)}
-.brand{display:flex;align-items:baseline;gap:10px;font-family:'Kufi','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;
+.brand{display:flex;align-items:baseline;gap:10px;font-family:'Kufi','Latin','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;
   font-size:clamp(16px,1.5vw,19px);letter-spacing:0}
 .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--bronze);display:inline-block;
   transform:translateY(-2px)}
+.brand .wm{font-family:'Latin','Noto Sans',sans-serif;font-weight:700;letter-spacing:.01em}
 .brand .ar{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:400;font-size:.78em;color:var(--dim);letter-spacing:0}
 nav{display:flex;gap:clamp(18px,2.6vw,34px);font-size:var(--t-body)}
 nav a{color:var(--dim);transition:color .18s}
@@ -53,7 +79,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .kick{display:flex;align-items:center;gap:11px;color:var(--bronze);font-weight:600;
   font-size:clamp(13px,1.05vw,14.5px);letter-spacing:0;margin-bottom:clamp(16px,2vw,26px)}
 .kick .krule{width:24px;height:1px;background:var(--bronze);opacity:.85;flex:none}
-h1{font-family:'Kufi','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-h1);line-height:1.22;letter-spacing:0}
+h1{font-family:'Kufi','Latin','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-h1);line-height:1.22;letter-spacing:0}
 h1 .b{color:var(--bronze);display:block}
 .lede{margin-top:clamp(18px,2.2vw,30px);font-size:var(--t-body);color:var(--dim);max-width:46ch;line-height:1.85}
 .proof{margin-top:14px;font-size:var(--t-mono);letter-spacing:0;color:rgba(242,239,232,.60);max-width:44ch;line-height:1.8}
@@ -68,10 +94,10 @@ h1 .b{color:var(--bronze);display:block}
 
 /* section chrome */
 .sec{border-top:1px solid var(--hair);padding:clamp(40px,5vw,72px) 0}
-.lbl{display:flex;align-items:center;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+.lbl{display:flex;align-items:center;gap:14px;margin:0 0 clamp(24px,3vw,40px);font-weight:inherit}
 .lbl .rule{width:clamp(24px,4vw,56px);height:1px;background:var(--bronze)}
 .lbl span{color:var(--dim)}
-.lbl-t{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:13px;
+.lbl-t{font-family:'Sans','Latin','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:13px;
   letter-spacing:0;color:rgba(247,242,233,.86);white-space:nowrap}
 
 /* products */
@@ -87,7 +113,7 @@ h1 .b{color:var(--bronze);display:block}
 .shot img{height:100%;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.72))}
 .shot img.b{height:80%}
 .shot img.r{height:90%}
-.name{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.4}
+.name{font-family:'Kufi','Latin';font-weight:700;font-size:var(--t-name);line-height:1.4}
 .verdict{margin-top:10px;font-size:var(--t-body);color:var(--dim);line-height:1.85}
 .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
   min-height:44px;padding:11px 18px;border-radius:2px;
@@ -95,7 +121,7 @@ h1 .b{color:var(--bronze);display:block}
   color:#F0B36C;font-size:var(--t-body);font-weight:600;
   transition:background .18s,color .18s,border-color .18s}
 .go .garr{font-size:.95em;opacity:.9;transform:translateY(-1px)}
-.go .glbl{font-family:'Sans';letter-spacing:0;direction:ltr;unicode-bidi:isolate}
+.go .glbl{font-family:'Latin','Sans';letter-spacing:0;direction:ltr;unicode-bidi:isolate}
 .go:hover,.go:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#100B07}
 .go:hover .garr{opacity:1}
 
@@ -107,9 +133,9 @@ h1 .b{color:var(--bronze);display:block}
 .say{padding:0 clamp(16px,2.4vw,34px);border-left:1px solid var(--hair)}
 .say:first-child{border-left:0;padding-right:0}
 .say:last-child{padding-left:0}
-.say h3{font-family:'Kufi','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-name);line-height:1.5;letter-spacing:0;margin-bottom:clamp(14px,1.8vw,20px)}
+.say h3{font-family:'Kufi','Latin','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-name);line-height:1.5;letter-spacing:0;margin-bottom:clamp(14px,1.8vw,20px)}
 .say dl{display:flex;flex-direction:column;gap:clamp(12px,1.5vw,18px)}
-.say dt{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:var(--bronze);margin-bottom:7px}
+.say dt{font-family:'Sans','Latin','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:var(--bronze);margin-bottom:7px}
 .say dd{font-size:var(--t-body);color:var(--dim);line-height:1.9}
 .say .who{color:var(--ink)}
 .sources{margin-top:clamp(26px,3.4vw,40px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--hair);
@@ -187,10 +213,10 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
 <body>
 <header class="hdr">
   <div class="wrap in">
-    <a class="brand" href="#top"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></a>
+    <a class="brand" href="#top"><span class="dot"></span><span class="wm">MOBIX</span><span class="ar">• موبيكس</span></a>
     <nav>
       <a href="#products">المنتجات</a>
-      <a href="#before">اللي بيقولوه</a>
+      <a href="#what">اللي بيقولوه</a>
       <a href="#foot">عن الصفحة</a>
     </nav>
   </div>
@@ -207,21 +233,21 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
         <a class="cta" href="#products">شوف المنتجات</a>
       </div>
       <div class="cluster">
-        <img class="c-tab" src="mobix-taba9.webp" alt="Samsung Galaxy Tab A9">
-        <img class="c-band" src="mobix-band10.webp" alt="Xiaomi Smart Band 10">
-        <img class="c-buds" src="mobix-r60i.webp" alt="soundcore R60i NC">
+        <img class="c-tab" src="mobix-taba9.webp" alt="" width="867" height="900" decoding="async">
+        <img class="c-band" src="mobix-band10.webp" alt="" width="450" height="421" decoding="async">
+        <img class="c-buds" src="mobix-r60i.webp" alt="" width="861" height="900" decoding="async">
       </div>
     </div>
   </section>
 
   <section class="sec" id="products">
     <div class="wrap">
-      <div class="lbl"><span class="rule"></span><span class="lbl-t">03 منتجات — من غير أسعار</span></div>
+      <h2 class="lbl"><span class="rule"></span><span class="lbl-t">03 منتجات — من غير أسعار</span></h2>
       <div class="grid">
       <article class="card">
         <div class="crow"><span class="num mono">01</span><span class="pick">اختيارنا</span></div>
         <div class="shot"><img class="b" src="mobix-band10.webp"
-          alt="Xiaomi Smart Band 10"></div>
+          alt="Xiaomi Smart Band 10" width="450" height="421" loading="lazy" decoding="async"></div>
         <h3 class="name">Xiaomi Smart Band 10</h3>
         <p class="verdict">بطارية تقعد لحد 21 يوم وشاشة <bdi>AMOLED</bdi> وسطوع عالي، وتقيس النوم والنبض وأكسجين الدم.</p>
         <a class="go" href="https://www.amazon.eg/dp/B0DYF82545?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
@@ -229,7 +255,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
       <article class="card">
         <div class="crow"><span class="num mono">02</span><span class="pick">الأفضل للصوت</span></div>
         <div class="shot"><img class="r" src="mobix-r60i.webp"
-          alt="soundcore R60i NC"></div>
+          alt="soundcore R60i NC" width="861" height="900" loading="lazy" decoding="async"></div>
         <h3 class="name">soundcore R60i NC</h3>
         <p class="verdict">عزل ضوضاء لحد <bdi>52 dB</bdi> و6 ميكروفونات للمكالمات، و50 ساعة مع العلبة، وضمان 18 شهر.</p>
         <a class="go" href="https://www.amazon.eg/dp/B0G4S52T6X?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
@@ -237,7 +263,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
       <article class="card">
         <div class="crow"><span class="num mono">03</span><span class="pick">الأفضل للمذاكرة</span></div>
         <div class="shot"><img class="t" src="mobix-taba9.webp"
-          alt="Samsung Galaxy Tab A9"></div>
+          alt="Samsung Galaxy Tab A9" width="867" height="900" loading="lazy" decoding="async"></div>
         <h3 class="name">Samsung Galaxy Tab A9</h3>
         <p class="verdict">شاشة 8.7 بوصة وسبليت سكرين للمذاكرة والأفلام، والتخزين بيوصل 1 تيرا. مش للألعاب التقيلة.</p>
         <a class="go" href="https://www.amazon.eg/dp/B0CK81W7GZ?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
@@ -246,9 +272,9 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
     </div>
   </section>
 
-  <section class="sec says" id="before">
+  <section class="sec says" id="what">
     <div class="wrap">
-      <div class="lbl"><span class="rule"></span><span class="lbl-t">اللي بيقولوه</span></div>
+      <h2 class="lbl"><span class="rule"></span><span class="lbl-t">اللي بيقولوه</span></h2>
       <p class="says-lede">جمعنا اللي بيتقال فعلاً عن التلاتة من مراجعات مستقلة وناس اشتروهم واستخدموهم: اللي بيمدحوه، واللي بيشتكوا منه، والحاجة اللي تستاهل تعرفها قبل ما تدفع.</p>
       <div class="says-grid">
         <article class="say">
@@ -287,7 +313,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
 <footer id="foot">
   <div class="wrap in">
     <div class="txt">
-      <div class="brand"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></div>
+      <div class="brand"><span class="dot"></span><span class="wm">MOBIX</span><span class="ar">• موبيكس</span></div>
       بنختار المنتجات بنفسنا ونكتب رأينا فيها، وبنرجع للمراجعات وتجارب اللي اشتروا قبل أي اختيار.<br>
       الصور والمواصفات من صفحات المنتجات الرسمية. اتأكدنا ديسمبر 2026.
       <p class="disc" dir="ltr">Some links are affiliate links. They support MOBIX at no extra cost to you.</p>
