@@ -15,16 +15,16 @@
   --bg:#0D0D0B; --ink:#F2EFE8; --dim:rgba(242,239,232,.58);
   --hair:rgba(242,239,232,.14); --bronze:#C4834A;
   --t-h1:clamp(34px,6.6vw,92px);
-  --t-name:clamp(17px,1.5vw,21px);
-  --t-body:clamp(13.5px,1.1vw,16px);
-  --t-mono:clamp(10px,.8vw,11.5px);
+  --t-name:clamp(18px,1.5vw,22px);
+  --t-body:clamp(16px,1.15vw,17px);
+  --t-mono:clamp(13px,.85vw,13.5px);
   --pad:clamp(20px,4vw,40px);
   --maxw:1240px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Sans',system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;line-height:1.7}
+body{background:var(--bg);color:var(--ink);font-family:'Sans','Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.78}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(80% 42% at 50% -6%, rgba(196,131,74,.20) 0%, rgba(196,131,74,0) 70%)}
 a{color:inherit;text-decoration:none}
@@ -38,11 +38,11 @@ img{display:block;max-width:100%}
 .hdr{position:sticky;top:0;z-index:20;background:rgba(13,13,11,.86);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
 .hdr .in{display:flex;align-items:center;justify-content:space-between;height:clamp(58px,7vw,76px)}
-.brand{display:flex;align-items:baseline;gap:10px;font-family:'Kufi';font-weight:700;
-  font-size:clamp(16px,1.5vw,19px);letter-spacing:.01em}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:'Kufi','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;
+  font-size:clamp(16px,1.5vw,19px);letter-spacing:0}
 .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--bronze);display:inline-block;
   transform:translateY(-2px)}
-.brand .ar{font-family:'Sans';font-weight:400;font-size:.78em;color:var(--dim)}
+.brand .ar{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:400;font-size:.78em;color:var(--dim);letter-spacing:0}
 nav{display:flex;gap:clamp(18px,2.6vw,34px);font-size:var(--t-body)}
 nav a{color:var(--dim);transition:color .18s}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
@@ -51,12 +51,12 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .hero{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,84px)}
 .hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
 .kick{display:flex;align-items:center;gap:11px;color:var(--bronze);font-weight:600;
-  font-size:clamp(12px,1.05vw,14px);letter-spacing:.005em;margin-bottom:clamp(16px,2vw,26px)}
+  font-size:clamp(13px,1.05vw,14.5px);letter-spacing:0;margin-bottom:clamp(16px,2vw,26px)}
 .kick .krule{width:24px;height:1px;background:var(--bronze);opacity:.85;flex:none}
-h1{font-family:'Kufi';font-weight:700;font-size:var(--t-h1);line-height:1.08;letter-spacing:-.02em}
+h1{font-family:'Kufi','Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-h1);line-height:1.22;letter-spacing:0}
 h1 .b{color:var(--bronze);display:block}
-.lede{margin-top:clamp(18px,2.2vw,30px);font-size:var(--t-body);color:var(--dim);max-width:46ch}
-.proof{margin-top:14px;font-size:var(--t-mono);letter-spacing:.02em;color:rgba(242,239,232,.52);max-width:44ch}
+.lede{margin-top:clamp(18px,2.2vw,30px);font-size:var(--t-body);color:var(--dim);max-width:46ch;line-height:1.85}
+.proof{margin-top:14px;font-size:var(--t-mono);letter-spacing:0;color:rgba(242,239,232,.60);max-width:44ch;line-height:1.8}
 .cta{display:inline-block;margin-top:clamp(24px,3vw,38px);background:var(--ink);color:#0D0D0B;
   font-weight:600;font-size:var(--t-body);padding:14px 26px;border-radius:2px;transition:transform .18s}
 .cta:hover{transform:translateY(-1px)}
@@ -71,6 +71,8 @@ h1 .b{color:var(--bronze);display:block}
 .lbl{display:flex;align-items:center;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
 .lbl .rule{width:clamp(24px,4vw,56px);height:1px;background:var(--bronze)}
 .lbl span{color:var(--dim)}
+.lbl-t{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:0;color:rgba(247,242,233,.86);white-space:nowrap}
 
 /* products */
 .grid{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -78,15 +80,15 @@ h1 .b{color:var(--bronze);display:block}
 .card:first-child{border-left:0;padding-right:0}
 .card:last-child{padding-left:0}
 .crow{display:flex;align-items:baseline;gap:12px}
-.num{color:var(--bronze)}
-.pick{font-size:var(--t-mono);letter-spacing:.02em;color:var(--dim)}
+.num{color:var(--bronze);letter-spacing:.08em}
+.pick{font-size:var(--t-mono);letter-spacing:0;color:var(--dim)}
 .shot{height:clamp(150px,15vw,208px);margin:clamp(20px,2.6vw,34px) 0 clamp(18px,2.4vw,30px);
   display:flex;align-items:flex-end;justify-content:center}
 .shot img{height:100%;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.72))}
 .shot img.b{height:80%}
 .shot img.r{height:90%}
 .name{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.4}
-.verdict{margin-top:10px;font-size:var(--t-body);color:var(--dim);line-height:1.75}
+.verdict{margin-top:10px;font-size:var(--t-body);color:var(--dim);line-height:1.85}
 .go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
   min-height:44px;padding:11px 18px;border-radius:2px;
   border:1px solid rgba(224,149,74,.55);background:rgba(224,149,74,.05);
@@ -97,23 +99,23 @@ h1 .b{color:var(--bronze);display:block}
 .go:hover,.go:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#100B07}
 .go:hover .garr{opacity:1}
 
-.fine{margin-top:clamp(22px,3vw,34px);font-size:var(--t-mono);letter-spacing:.02em;color:rgba(242,239,232,.42)}
+.fine{margin-top:clamp(22px,3vw,34px);font-size:var(--t-mono);letter-spacing:0;color:rgba(242,239,232,.62)}
 
 /* what they say */
-.says-lede{font-size:var(--t-body);color:var(--dim);max-width:62ch;margin-bottom:clamp(22px,3vw,36px);line-height:1.8}
+.says-lede{font-size:var(--t-body);color:var(--dim);max-width:62ch;margin-bottom:clamp(22px,3vw,36px);line-height:1.9}
 .says-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .say{padding:0 clamp(16px,2.4vw,34px);border-left:1px solid var(--hair)}
 .say:first-child{border-left:0;padding-right:0}
 .say:last-child{padding-left:0}
-.say h3{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.4;margin-bottom:clamp(14px,1.8vw,20px)}
+.say h3{font-family:'Kufi','Noto Kufi Arabic',Tahoma,Arial,sans-serif;font-weight:700;font-size:var(--t-name);line-height:1.5;letter-spacing:0;margin-bottom:clamp(14px,1.8vw,20px)}
 .say dl{display:flex;flex-direction:column;gap:clamp(12px,1.5vw,18px)}
-.say dt{font-family:'Mono';font-size:var(--t-mono);letter-spacing:.14em;color:var(--bronze);margin-bottom:5px}
-.say dd{font-size:var(--t-body);color:var(--dim);line-height:1.8}
+.say dt{font-family:'Sans','Noto Sans Arabic',Tahoma,Arial,sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:var(--bronze);margin-bottom:7px}
+.say dd{font-size:var(--t-body);color:var(--dim);line-height:1.9}
 .say .who{color:var(--ink)}
 .sources{margin-top:clamp(26px,3.4vw,40px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--hair);
-  font-size:var(--t-mono);letter-spacing:.02em;color:rgba(247,242,233,.55);line-height:2}
-.sources a{border-bottom:1px solid rgba(247,242,233,.25);padding-bottom:1px}
-.sources a:hover{color:#F0B36C;border-color:#F0B36C}
+  font-size:var(--t-mono);letter-spacing:0;color:rgba(247,242,233,.80);line-height:2.1}
+.sources a{color:#F2EFE8;text-decoration:none;border-bottom:0;transition:color .18s}
+.sources a:hover,.sources a:focus-visible{color:#F0B36C}
 @media (max-width:860px){
   .says-grid{grid-template-columns:1fr}
   .say{border-left:0;border-top:1px solid var(--hair);padding:clamp(22px,5vw,30px) 0}
@@ -122,12 +124,12 @@ h1 .b{color:var(--bronze);display:block}
 /* footer */
 footer{border-top:1px solid var(--hair);padding:clamp(34px,4vw,56px) 0 clamp(40px,5vw,64px)}
 footer .in{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,3vw,48px);align-items:end}
-footer .txt{font-size:var(--t-body);color:var(--dim);max-width:60ch;line-height:1.8}
+footer .txt{font-size:var(--t-body);color:var(--dim);max-width:60ch;line-height:1.85}
 footer .txt .brand{margin-bottom:14px;color:var(--ink)}
-footer .disc{margin-top:14px;font-size:var(--t-mono);letter-spacing:.01em;color:rgba(247,242,233,.42);line-height:1.7}
+footer .disc{margin-top:14px;font-size:var(--t-mono);letter-spacing:0;color:rgba(247,242,233,.72);line-height:1.75}
 
 @media (max-width:860px){
-  nav{gap:14px;font-size:13px}
+  nav{gap:14px;font-size:14px}
   .hero .in{grid-template-columns:1fr;gap:clamp(22px,5vw,34px)}
   .cluster{justify-content:center}
   .c-tab{height:clamp(150px,45vw,392px)}
@@ -163,15 +165,15 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
 .cta{background:#F7F2E9;box-shadow:0 14px 40px rgba(224,149,74,.22)}
 .lbl .rule{background:#E0954A;height:2px;opacity:.9}
 .go:hover{border-color:#E0954A;color:#F0B36C}
-.proof{color:rgba(247,242,233,.64)}
-.fine{color:rgba(247,242,233,.50)}
+.proof{color:rgba(247,242,233,.66)}
+.fine{color:rgba(247,242,233,.62)}
 
 /* narrow phones: keep the header on one line and the cluster inside the frame */
 @media (max-width:430px){
   .hdr .in{gap:8px}
   .brand{font-size:15px;gap:7px}
   .brand .ar{font-size:.72em}
-  nav{gap:12px;font-size:11.5px}
+  nav{gap:12px;font-size:13px}
   nav a{white-space:nowrap}
 }
 @media (max-width:340px){
@@ -200,7 +202,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
       <div>
         <div class="kick"><span class="krule"></span>تلاتة اختاريناهم الشهر ده</div>
         <h1>التلاتة دول<span class="b">يستاهلوا فلوسك</span></h1>
-        <p class="lede">قارنّا التلاتة دول وارتاحنا لهم، وكل واحد ليه سبب واضح نقدر نقوله. مفيش أسعار مكتوبة هنا لأنها بتتغير كل يوم.</p>
+        <p class="lede">قارنّا التلاتة دول واتقنعنا بيهم، وكل واحد ليه سبب واضح نقدر نقوله. مفيش أسعار مكتوبة هنا لأنها بتتغير كل يوم.</p>
         <p class="proof">اخترناهم بعد ما قارنّا المواصفات والمراجعات، وكل سبب مكتوب قدام المنتج.</p>
         <a class="cta" href="#products">شوف المنتجات</a>
       </div>
@@ -214,14 +216,14 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
 
   <section class="sec" id="products">
     <div class="wrap">
-      <div class="lbl"><span class="rule"></span><span class="mono">٠٣ منتجات — من غير أسعار</span></div>
+      <div class="lbl"><span class="rule"></span><span class="lbl-t">03 منتجات — من غير أسعار</span></div>
       <div class="grid">
       <article class="card">
         <div class="crow"><span class="num mono">01</span><span class="pick">اختيارنا</span></div>
         <div class="shot"><img class="b" src="mobix-band10.webp"
           alt="Xiaomi Smart Band 10"></div>
         <h3 class="name">Xiaomi Smart Band 10</h3>
-        <p class="verdict">بطارية تقعد لحد 21 يوم وشاشة AMOLED وسطوع عالي، وتقيس النوم والنبض وأكسجين الدم.</p>
+        <p class="verdict">بطارية تقعد لحد 21 يوم وشاشة <bdi>AMOLED</bdi> وسطوع عالي، وتقيس النوم والنبض وأكسجين الدم.</p>
         <a class="go" href="https://www.amazon.eg/dp/B0DYF82545?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
       </article>
       <article class="card">
@@ -229,7 +231,7 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
         <div class="shot"><img class="r" src="mobix-r60i.webp"
           alt="soundcore R60i NC"></div>
         <h3 class="name">soundcore R60i NC</h3>
-        <p class="verdict">عزل ضوضاء لحد 52 ديسيبل و6 ميكروفونات للمكالمات، و50 ساعة مع العلبة، وضمان 18 شهر.</p>
+        <p class="verdict">عزل ضوضاء لحد <bdi>52 dB</bdi> و6 ميكروفونات للمكالمات، و50 ساعة مع العلبة، وضمان 18 شهر.</p>
         <a class="go" href="https://www.amazon.eg/dp/B0G4S52T6X?tag=mobixegyp-21" target="_blank" rel="noopener"><span class="glbl" dir="ltr">Check it out</span><span class="garr">↗</span></a>
       </article>
       <article class="card">
@@ -246,34 +248,34 @@ h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
 
   <section class="sec says" id="before">
     <div class="wrap">
-      <div class="lbl"><span class="rule"></span><span class="mono">اللي بيقولوه</span></div>
-      <p class="says-lede">جمعنا اللي بيتقال فعلاً عن التلاتة من مراجعات مستقلة وناس اشترتهم واستخدموهم: اللي بيمدحوه، واللي بيشتكوا منه، والحاجة اللي تستاهل تعرفها قبل ما تدفع.</p>
+      <div class="lbl"><span class="rule"></span><span class="lbl-t">اللي بيقولوه</span></div>
+      <p class="says-lede">جمعنا اللي بيتقال فعلاً عن التلاتة من مراجعات مستقلة وناس اشتروهم واستخدموهم: اللي بيمدحوه، واللي بيشتكوا منه، والحاجة اللي تستاهل تعرفها قبل ما تدفع.</p>
       <div class="says-grid">
         <article class="say">
           <h3>Xiaomi Smart Band 10</h3>
           <dl>
-            <div><dt>بيمدحوه</dt><dd>شاشة أموليد أكبر وأسطع، وأكتر من ١٥٠ وضع رياضي، وتطبيق بيحوّل الأرقام لحاجة مفهومة، ومريح على اليد طول اليوم.</dd></div>
-            <div><dt>بيشتكوا من</dt><dd>السوار بيرخم وبيفك لوحده، وفي تجربة سقط من اليد أثناء التمرين. والبطارية مش بتوصل ٢١ يوم في الاستخدام التقيل، والفرق عن الجيل اللي قبله مش كبير.</dd></div>
-            <div><dt>قبل ما تشتري</dt><dd>اشترى سوار بديل من أول يوم، وجرّبه أسبوع في تمرينك المعتاد قبل ما تعتمد عليه في قياس النوم.</dd></div>
-            <div><dt>يناسبك لو</dt><dd class="who">عايز تراكِر خفيف ورخيص للتمرين والنوم، ومش مستعد تدفع في ساعة رياضية غالية.</dd></div>
+            <div><dt>بيمدحوه</dt><dd>شاشة <bdi>AMOLED</bdi> أكبر وأسطع، وأكتر من 150 وضع رياضي، وتطبيق بيحوّل الأرقام لحاجة مفهومة، ومريح على اليد طول اليوم.</dd></div>
+            <div><dt>بيشتكوا من</dt><dd>السوار بيرتخي وبيفك لوحده، وفي تجربة وقع من الإيد أثناء التمرين. والبطارية مش بتوصل 21 يوم في الاستخدام التقيل، والفرق عن الجيل اللي قبله مش كبير.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>اشتري سوار بديل من أول يوم، وجرّبه أسبوع في تمرينك المعتاد قبل ما تعتمد عليه في قياس النوم.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">عايز تراكر خفيف ورخيص للتمرين والنوم، ومش مستعد تدفع في ساعة رياضية غالية.</dd></div>
           </dl>
         </article>
         <article class="say">
           <h3>soundcore R60i NC</h3>
           <dl>
-            <div><dt>بيمدحوه</dt><dd>عزل ضوضاء قوي في السعر ده، وصوت حيوي، و٨ لـ١٠ ساعات في الشحنة و٥٠ مع العلبة، وLDAC ومولتي بوينت، وتطبيق فيه ترجمة فورية وأصوات للاسترخاء.</dd></div>
-            <div><dt>بيشتكوا من</dt><dd>صوتك في المكالمات بيوطى لما يكون فيه دوشة أو ريح، والعلبة بقت كبيرة شوية وبتتخربش، ومفيش شحن لاسلكي، وفي فيديوهات أندرويد الصوت أحياناً بيسبق الصورة.</dd></div>
-            <div><dt>قبل ما تشتري</dt><dd>جرّب الأطر الأربعة اللي في العلبة ولفّ السماعة كويس، لأن العزل بيقل لو مش متظبطة على ودنه.</dd></div>
-            <div><dt>يناسبك لو</dt><dd class="who">بتقفل دوشة المواصلات والشغل بأقل سعر، وبتتكلم في مكان مش مليان ريح.</dd></div>
+            <div><dt>بيمدحوه</dt><dd>عزل ضوضاء قوي في السعر ده، وصوت نضيف، و8&nbsp;لـ10 ساعات في الشحنة الواحدة و50 مع العلبة، و<bdi>LDAC</bdi> ومولتي بوينت، وتطبيق فيه ترجمة فورية وأصوات للاسترخاء.</dd></div>
+            <div><dt>بيشتكوا من</dt><dd>صوتك في المكالمات بيوطى لما يكون فيه دوشة أو ريح، والعلبة بقت كبيرة شوية وبتتخربش، ومفيش شحن لاسلكي، وفي فيديوهات أندرويد الصوت أوقات بيسبق الصورة.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>جرّب الأطر الأربعة اللي في العلبة ولفّ السماعة كويس، لأن العزل بيقل لو مش متظبطة على ودنك.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">بتقفل دوشة المواصلات والشغل بأقل سعر، وبتنفع تتكلم في مكان فيه ريح.</dd></div>
           </dl>
         </article>
         <article class="say">
           <h3>Samsung Galaxy Tab A9</h3>
           <dl>
-            <div><dt>بيمدحوه</dt><dd>صغير وخفيف وسهل تشيله، شاشته ساطعة، أداؤه كويس بالنسبة لسعره، وفيه LTE وGPS، ونظامه بيتحدث ٤ سنين.</dd></div>
+            <div><dt>بيمدحوه</dt><dd>صغير وخفيف وسهل تشيله، شاشته ساطعة، أداؤه كويس بالنسبة لسعره، وفيه <bdi>LTE</bdi> و<bdi>GPS</bdi>، وبياخد تحديثات 4 سنين.</dd></div>
             <div><dt>بيشتكوا من</dt><dd>الشحن بطيء، والكاميرا وحشة، والسكرول على الشاشة مش ناعم، والأداء ضعيف في الألعاب التقيلة.</dd></div>
-            <div><dt>قبل ما تشتري</dt><dd>خد نسخة ٦٤ جيجا وحط كارت ميموري، وجهّز شاحن معاك لأن الشحن بطيء.</dd></div>
-            <div><dt>يناسبك لو</dt><dd class="who">مذاكرة وقراءة وأفلام وسكشن سايد باي سايد، مش ألعاب.</dd></div>
+            <div><dt>قبل ما تشتري</dt><dd>خد نسخة 64 جيجا وحط كارت ميموري، وجهّز شاحن معاك لأن الشحن بطيء.</dd></div>
+            <div><dt>يناسبك لو</dt><dd class="who">مذاكرة وقراءة وأفلام وسبليت سكرين سايد باي سايد، مش ألعاب.</dd></div>
           </dl>
         </article>
       </div>
