@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOBIX — موبيكس | نعرف قبل ما تشتري</title>
+<meta name="description" content="MOBIX — موبيكس. تلات منتجات اختاريناهم وشرحنا ليه يستاهلوا فلوسك. من غير أسعار، والسعر النهائي على أمازون.">
+<style>
+@font-face{font-family:'Kufi';src:url('mobix-kufi-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Sans';src:url('mobix-sans-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Sans';src:url('mobix-sans-semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Mono';src:url('mobix-mono.ttf') format('truetype');font-weight:400;font-display:swap}
+
+:root{
+  --bg:#0D0D0B; --ink:#F2EFE8; --dim:rgba(242,239,232,.58);
+  --hair:rgba(242,239,232,.14); --bronze:#C4834A;
+  --t-h1:clamp(34px,6.6vw,92px);
+  --t-name:clamp(17px,1.5vw,21px);
+  --t-body:clamp(13.5px,1.1vw,16px);
+  --t-mono:clamp(10px,.8vw,11.5px);
+  --pad:clamp(20px,4vw,40px);
+  --maxw:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(80% 42% at 50% -6%, rgba(196,131,74,.20) 0%, rgba(196,131,74,0) 70%)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+.mono{font-family:'Mono',monospace;font-size:var(--t-mono);letter-spacing:.18em;
+  text-transform:uppercase;direction:ltr;unicode-bidi:isolate;color:var(--dim)}
+.mk{font-family:'Sans';letter-spacing:0;text-transform:none;direction:rtl;unicode-bidi:isolate}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(13,13,11,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair)}
+.hdr .in{display:flex;align-items:center;justify-content:space-between;height:clamp(58px,7vw,76px)}
+.brand{display:flex;align-items:baseline;gap:10px;font-family:'Kufi';font-weight:700;
+  font-size:clamp(16px,1.5vw,19px);letter-spacing:.01em}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--bronze);display:inline-block;
+  transform:translateY(-2px)}
+.brand .ar{font-family:'Sans';font-weight:400;font-size:.78em;color:var(--dim)}
+nav{display:flex;gap:clamp(18px,2.6vw,34px);font-size:var(--t-body)}
+nav a{color:var(--dim);transition:color .18s}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,84px)}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
+.kick{display:flex;align-items:center;gap:11px;color:var(--bronze);font-weight:600;
+  font-size:clamp(12px,1.05vw,14px);letter-spacing:.005em;margin-bottom:clamp(16px,2vw,26px)}
+.kick .krule{width:24px;height:1px;background:var(--bronze);opacity:.85;flex:none}
+h1{font-family:'Kufi';font-weight:700;font-size:var(--t-h1);line-height:1.08;letter-spacing:-.02em}
+h1 .b{color:var(--bronze);display:block}
+.lede{margin-top:clamp(18px,2.2vw,30px);font-size:var(--t-body);color:var(--dim);max-width:46ch}
+.proof{margin-top:14px;font-size:var(--t-mono);letter-spacing:.02em;color:rgba(242,239,232,.52);max-width:44ch}
+.cta{display:inline-block;margin-top:clamp(24px,3vw,38px);background:var(--ink);color:#0D0D0B;
+  font-weight:600;font-size:var(--t-body);padding:14px 26px;border-radius:2px;transition:transform .18s}
+.cta:hover{transform:translateY(-1px)}
+.cluster{display:flex;align-items:flex-end;justify-content:center;position:relative;padding-inline-start:0}
+.cluster img{filter:drop-shadow(0 26px 34px rgba(0,0,0,.75))}
+.c-tab{height:clamp(200px,25vw,392px);order:1}
+.c-band{height:clamp(112px,15vw,238px);order:2;margin-right:clamp(-64px,-4.4vw,-26px);z-index:2}
+.c-buds{height:clamp(104px,13.5vw,214px);order:3;margin-right:clamp(-70px,-4.8vw,-28px);z-index:3}
+
+/* section chrome */
+.sec{border-top:1px solid var(--hair);padding:clamp(40px,5vw,72px) 0}
+.lbl{display:flex;align-items:center;gap:14px;margin-bottom:clamp(24px,3vw,40px)}
+.lbl .rule{width:clamp(24px,4vw,56px);height:1px;background:var(--bronze)}
+.lbl span{color:var(--dim)}
+
+/* products */
+.grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.card{padding:0 clamp(16px,2.4vw,34px);border-left:1px solid var(--hair);display:flex;flex-direction:column}
+.card:first-child{border-left:0;padding-right:0}
+.card:last-child{padding-left:0}
+.crow{display:flex;align-items:baseline;gap:12px}
+.num{color:var(--bronze)}
+.pick{font-size:var(--t-mono);letter-spacing:.02em;color:var(--dim)}
+.shot{height:clamp(150px,15vw,208px);margin:clamp(20px,2.6vw,34px) 0 clamp(18px,2.4vw,30px);
+  display:flex;align-items:flex-end;justify-content:center}
+.shot img{height:100%;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.72))}
+.shot img.b{height:80%}
+.shot img.r{height:90%}
+.name{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.4}
+.verdict{margin-top:10px;font-size:var(--t-body);color:var(--dim);line-height:1.75}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+  min-height:44px;padding:11px 18px;border-radius:2px;
+  border:1px solid rgba(224,149,74,.55);background:rgba(224,149,74,.05);
+  color:#F0B36C;font-size:var(--t-body);font-weight:600;
+  transition:background .18s,color .18s,border-color .18s}
+.go .garr{font-size:.95em;opacity:.9;transform:translateY(-1px)}
+.go:hover,.go:focus-visible{background:var(--bronze);border-color:var(--bronze);color:#100B07}
+.go:hover .garr{opacity:1}
+
+.fine{margin-top:clamp(22px,3vw,34px);font-size:var(--t-mono);letter-spacing:.02em;color:rgba(242,239,232,.42)}
+
+/* before you buy */
+.before .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px)}
+.before h2{font-family:'Kufi';font-weight:700;font-size:var(--t-name);line-height:1.5}
+.before ul{list-style:none;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)}
+.before li{font-size:var(--t-body);color:var(--dim);line-height:1.8;display:flex;gap:14px}
+.before li b{font-family:'Mono';font-size:var(--t-mono);letter-spacing:.14em;color:var(--ink);
+  font-weight:400;flex:0 0 auto;padding-top:.35em}
+
+/* footer */
+footer{border-top:1px solid var(--hair);padding:clamp(34px,4vw,56px) 0 clamp(40px,5vw,64px)}
+footer .in{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,3vw,48px);align-items:end}
+footer .txt{font-size:var(--t-body);color:var(--dim);max-width:60ch;line-height:1.8}
+footer .txt .brand{margin-bottom:14px;color:var(--ink)}
+
+@media (max-width:860px){
+  nav{gap:14px;font-size:13px}
+  .hero .in{grid-template-columns:1fr;gap:clamp(22px,5vw,34px)}
+  .cluster{justify-content:center}
+  .c-tab{height:clamp(150px,45vw,392px)}
+  .c-band{height:clamp(84px,25vw,238px);margin-right:clamp(-46px,-6vw,-22px)}
+  .c-buds{height:clamp(76px,23vw,214px);margin-right:clamp(-50px,-6.5vw,-24px)}
+  .grid{grid-template-columns:1fr}
+  .card{border-left:0;border-top:1px solid var(--hair);padding:clamp(24px,5vw,34px) 0}
+  .card:first-child{border-top:0;padding-top:0}
+  .shot{height:clamp(150px,42vw,190px);margin:20px 0 16px;justify-content:flex-start}
+  .before .in{grid-template-columns:1fr}
+  footer .in{grid-template-columns:1fr}
+}
+/* ===== DEPTH palette (chosen) ===== */
+:root{--bg:#100B07;--ink:#F7F2E9;--dim:rgba(247,242,233,.70);--hair:rgba(247,242,233,.15);--bronze:#E0954A}
+html{background:#0A0705}
+body{background:
+  radial-gradient(120% 70% at 82% -6%, #33200F 0%, #1B120A 34%, #100B07 62%, #0A0705 100%)}
+body::before{background:
+  radial-gradient(58% 34% at 26% 12%, rgba(224,149,74,.26) 0%, rgba(224,149,74,0) 70%),
+  radial-gradient(70% 40% at 50% 104%, rgba(224,149,74,.10) 0%, rgba(224,149,74,0) 70%)}
+.hdr{background:rgba(12,8,5,.72);border-bottom:1px solid rgba(247,242,233,.12)}
+.hero{position:relative}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(46% 60% at 30% 52%, rgba(224,149,74,.20) 0%, rgba(224,149,74,0) 72%)}
+.cluster{position:relative;z-index:1}
+.cluster img{filter:drop-shadow(0 34px 46px rgba(0,0,0,.9)) drop-shadow(0 0 60px rgba(224,149,74,.16))}
+h1 .b{background:linear-gradient(178deg,#FFD79E 0%,#E8A055 44%,#B9701F 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.kick{color:#F0B36C}
+.kick .krule{background:#F0B36C;opacity:1}
+.sec{background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0) 42%)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 60%)}
+.cta{background:#F7F2E9;box-shadow:0 14px 40px rgba(224,149,74,.22)}
+.lbl .rule{background:#E0954A;height:2px;opacity:.9}
+.go:hover{border-color:#E0954A;color:#F0B36C}
+.proof{color:rgba(247,242,233,.64)}
+.fine{color:rgba(247,242,233,.50)}
+
+/* narrow phones: keep the header on one line and the cluster inside the frame */
+@media (max-width:430px){
+  .hdr .in{gap:8px}
+  .brand{font-size:15px;gap:7px}
+  .brand .ar{font-size:.72em}
+  nav{gap:12px;font-size:11.5px}
+  nav a{white-space:nowrap}
+}
+@media (max-width:340px){
+  .brand .ar{display:none}
+  .c-tab{height:122px}
+  .c-band{height:68px;margin-right:-26px}
+  .c-buds{height:62px;margin-right:-28px}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap in">
+    <a class="brand" href="#top"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></a>
+    <nav>
+      <a href="#products">المنتجات</a>
+      <a href="#before">قبل ما تشتري</a>
+      <a href="#foot">عن الصفحة</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap in">
+      <div>
+        <div class="kick"><span class="krule"></span>تلاتة اختاريناهم الشهر ده</div>
+        <h1>التلاتة دول<span class="b">يستاهلوا فلوسك</span></h1>
+        <p class="lede">قارنّا التلاتة دول وارتاحنا لهم، وكل واحد ليه سبب واضح نقدر نقوله. مفيش أسعار مكتوبة هنا لأنها بتتغير على أمازون.</p>
+        <p class="proof">اخترناهم بعد ما قارنّا المواصفات والمراجعات على أمازون، وكل سبب مكتوب قدام المنتج.</p>
+        <a class="cta" href="#products">شوف المنتجات</a>
+      </div>
+      <div class="cluster">
+        <img class="c-tab" src="mobix-taba9.webp" alt="Samsung Galaxy Tab A9">
+        <img class="c-band" src="mobix-band10.webp" alt="Xiaomi Smart Band 10">
+        <img class="c-buds" src="mobix-r60i.webp" alt="soundcore R60i NC">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="lbl"><span class="rule"></span><span class="mono">٠٣ منتجات — من غير أسعار</span></div>
+      <div class="grid">
+      <article class="card">
+        <div class="crow"><span class="num mono">01</span><span class="pick">اختيارنا</span></div>
+        <div class="shot"><img class="b" src="mobix-band10.webp"
+          alt="Xiaomi Smart Band 10"></div>
+        <h3 class="name">Xiaomi Smart Band 10</h3>
+        <p class="verdict">بطارية تقعد لحد 21 يوم وشاشة AMOLED وسطوع عالي، وتقيس النوم والنبض وأكسجين الدم.</p>
+        <a class="go" href="https://www.amazon.eg/dp/B0DYF82545?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="crow"><span class="num mono">02</span><span class="pick">الأفضل للصوت</span></div>
+        <div class="shot"><img class="r" src="mobix-r60i.webp"
+          alt="soundcore R60i NC"></div>
+        <h3 class="name">soundcore R60i NC</h3>
+        <p class="verdict">عزل ضوضاء لحد 52 ديسيبل و6 ميكروفونات للمكالمات، و50 ساعة مع العلبة، وضمان 18 شهر.</p>
+        <a class="go" href="https://www.amazon.eg/dp/B0G4S52T6X?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="crow"><span class="num mono">03</span><span class="pick">الأفضل للمذاكرة</span></div>
+        <div class="shot"><img class="t" src="mobix-taba9.webp"
+          alt="Samsung Galaxy Tab A9"></div>
+        <h3 class="name">Samsung Galaxy Tab A9</h3>
+        <p class="verdict">شاشة 8.7 بوصة وسبليت سكرين للمذاكرة والأفلام، والتخزين بيوصل 1 تيرا. مش للألعاب التقيلة.</p>
+        <a class="go" href="https://www.amazon.eg/dp/B0CK81W7GZ?tag=mobixegyp-21" target="_blank" rel="noopener">شوفه على أمازون<span class="garr">↗</span></a>
+      </article>
+      </div>
+      <p class="fine">روابط أمازون تابعة لبرنامج أمازون للتسويق بالعمولة — السعر النهائي والتوفر على أمازون.</p>
+    </div>
+  </section>
+
+  <section class="sec before" id="before">
+    <div class="wrap in">
+      <div><div class="lbl"><span class="rule"></span><span class="mono">قبل ما تشتري</span></div>
+        <h2>بنقول رأينا صريح، وبنقول كمان امتى المنتج مش مناسب.</h2></div>
+      <ul>
+        <li><b>01</b><span>كل منتج هنا اختاريناه لسبب مكتوب: البطارية، عزل الصوت، الشاشة. ولو فيه عيب بندكره.</span></li>
+        <li><b>02</b><span>مفيش أسعار على الصفحة. السعر والتوفر بيتغيروا على أمازون، والسعر النهائي هو اللي هناك.</span></li>
+        <li><b>03</b><span>روابط الشراء تابعة لبرنامج أمازون للتسويق بالعمولة، وممكن نكسب من الشراء من غير ما يتغير سعرك.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="foot">
+  <div class="wrap in">
+    <div class="txt">
+      <div class="brand"><span class="dot"></span>MOBIX<span class="ar">• موبيكس</span></div>
+      روابط الشراء تابعة لبرنامج أمازون للتسويق بالعمولة، والسعر النهائي على أمازون.<br>المنتجات والصور من صفحات أمازون نفسها. اتأكدنا ديسمبر 2026.
+    </div>
+    <div class="mono">MOBIXEGYP · 2026</div>
+  </div>
+</footer>
+</body>
+</html>
