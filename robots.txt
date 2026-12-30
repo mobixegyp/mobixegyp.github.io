@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mobixegyp.surge.sh/sitemap.xml
