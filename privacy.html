@@ -11,7 +11,7 @@ gtag('js', new Date());
 gtag('config', 'G-L5SN03BDTP');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سياسة الخصوصية | MOBIX</title>
+<title>سياسة الخصوصية — MOBIX</title>
 <meta name="robots" content="index,follow">
 <style>
 @font-face{font-family:'Sans';src:url('fonts/sans-regular.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011}
@@ -57,23 +57,50 @@ footer .disc{color:rgba(26,20,16,.62)}
 .mono{color:rgba(26,20,16,.60)}
 .say dt{color:#A85C15}
 
+
+/* mobile header fix: two rows (brand, then nav) so nothing clips at narrow widths */
+@media (max-width:430px){
+  .hdr .in{flex-wrap:wrap;height:auto;padding:8px var(--pad) 6px;row-gap:6px;justify-content:space-between}
+  .hdr .in nav{width:100%;display:flex;justify-content:space-between;gap:0;font-size:13px}
+  .hdr .in nav a{padding:5px 2px;white-space:nowrap}
+}
+</style>
+<style id="qa-fixes">
+.hdr .in nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 8px}
+.cardrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:auto}
+.cardrow .btn2,.cardrow .go{width:100%;justify-content:center;margin-top:0;min-height:48px;padding:12px 8px;font-size:14px;text-align:center;white-space:nowrap}
+.pick,.lbl-t,.blk h3{font-size:14px}
+.sources a{display:inline-block;padding:7px 3px}
+.brand .ar{font-size:12px}
+@media (max-width:600px){
+ .cardrow{grid-template-columns:1fr}
+ .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto}
+ .cmp thead{display:none}
+ .cmp tr{border:1px solid rgba(26,20,16,.14);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:rgba(255,255,255,.65)}
+ .cmp td{border:0;padding:6px 0;display:flex;justify-content:space-between;gap:14px;align-items:baseline;text-align:right}
+ .cmp td:nth-child(1){display:block;font-size:16px;font-weight:600;padding:0 0 8px;margin:0 0 6px;border-bottom:1px solid rgba(26,20,16,.12)}
+ .cmp td:nth-child(2)::before{content:"الأفضل لـ"}
+ .cmp td:nth-child(3)::before{content:"أبرز مواصفة"}
+ .cmp td:nth-child(4)::before{content:"مواصفة ثانية"}
+ .cmp td:nth-child(2)::before,.cmp td:nth-child(3)::before,.cmp td:nth-child(4)::before{color:rgba(26,20,16,.55);font-size:13px;flex:0 0 auto}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="index.html"><span class="barr" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 2.6 9.4 9.4"/><path d="M4.1 9.4h5.3V4.1"/></svg></span>رجوع للصفحة</a>
+  <a class="back" href="index.html"><span class="barr" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 2.6 9.4 9.4"/><path d="M4.1 9.4h5.3V4.1"/></svg></span>العودة إلى الصفحة</a>
   <h1>سياسة الخصوصية</h1>
   <p>آخر تحديث: ديسمبر 2026</p>
-  <h2>إحنا بنجمع إيه</h2>
-  <p>الصفحة دي مش فيها حسابات ولا تسجيل ولا نماذج. بنستخدم Google Analytics عشان نعرف عدد الزوار والصفحات اللي بتتفتح: جوجل بتحط كوكيز (_ga) على جهازك، وإحنا بنشوف أرقام مجمّعة مش بيانات شخصية. مفيش إعلانات ولا بيع بيانات.</p>
+  <h2>ما نجمعه</h2>
+  <p>لا توجد في هذه الصفحة حسابات ولا تسجيل ولا نماذج. نستخدم Google Analytics لمعرفة عدد الزوار والصفحات التي تُفتح: تضع Google ملف تعريف ارتباط (<bdi dir="ltr">_ga</bdi>) على جهازك، ونرى أرقامًا مجمّعة لا بيانات شخصية. لا إعلانات ولا بيع بيانات.</p>
   <h2>روابط الشراء</h2>
-  <p>لما تدوس على «Check it out» بتخرج على موقع أمازون. أمازون بتحط كوكيز بتاعتها عشان تعرف إن الزيارة جاية من هنا، وده اللي بيخلينا ناخد عمولة. الكوكيز دي عند أمازون مش عندنا، وسياسة الخصوصية بتاعتهم هي اللي بتنطبق هناك.</p>
+  <p>عند الضغط على «التفاصيل على أمازون» تنتقل إلى موقع Amazon. تضع Amazon ملفات تعريف ارتباط خاصة بها لتعرف أن الزيارة جاءت من هنا، وهذا ما يمنحنا عمولة. هذه الملفات لدى Amazon لا لدينا، وسياسة الخصوصية الخاصة بهم هي التي تُطبَّق هناك.</p>
   <h2>بياناتك</h2>
-  <p>إحنا مش بنشوف ومش بنخزن أي بيانات شخصية عنك: مفيش اسم، ولا إيميل، ولا موقع، ولا تاريخ تصفح.</p>
+  <p>لا نرى ولا نخزّن أي بيانات شخصية عنك: لا اسم، ولا بريد إلكتروني، ولا موقع، ولا سجل تصفح.</p>
   <h2>صور المنتجات</h2>
-  <p>الصور بتتحمل من سيرفرات أمازون مباشرة، فالسيرفر بتاع أمازون بيشوف طلب الصورة زي أي صورة تانية على الويب.</p>
-  <h2>لو عندك سؤال</h2>
-  <p>تقدر تراسلنا على <span dir="ltr">mobixegyp@gmail.com</span>.</p>
+  <p>تُحمَّل الصور من خوادم Amazon مباشرة، لذا يرى خادم Amazon طلب الصورة كأي صورة أخرى على الويب.</p>
+  <h2>للتواصل</h2>
+  <p>يمكنك مراسلتنا على <span dir="ltr">mobixegyp@gmail.com</span>.</p>
   <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
 </div>
 </body>
